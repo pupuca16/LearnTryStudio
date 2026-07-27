@@ -1,0 +1,346 @@
+/* --- 全局變數定義 (CSS Variables) --- */
+:root {
+    --primary-color: #ff6b35;    /* 活潑亮橘 (主要焦點) */
+    --secondary-color: #2ec4b6;  /* 活力蒂芬妮綠 (活動/體驗) */
+    --accent-yellow: #ff9f1c;    /* 點綴黃色 */
+    --bg-light-yellow: #fff9f2;  /* 溫暖鵝黃背景 */
+    --text-color: #2b2d42;       /* 深藍灰文字 (比純黑更有質感) */
+    --white: #ffffff;
+    --font-main: "PingFang TC", "Microsoft JhengHei", sans-serif;
+    --border-radius-lg: 20px;
+    --border-radius-pill: 50px;
+}
+
+/* --- 重置與基礎設定 --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    color: var(--text-color);
+    line-height: 1.6;
+    background-color: var(--bg-light-yellow);
+}
+
+.container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-padding {
+    padding: 80px 0;
+}
+
+/* --- 導覽列 (Navbar) --- */
+.navbar {
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 75px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo img {
+    height: 48px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.logo img:hover {
+    transform: scale(1.05) rotate(-2deg); /* 懸停時標籤微晃，增加趣味感 */
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-color);
+    margin-left: 24px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: var(--primary-color);
+}
+
+.btn-primary {
+    background-color: var(--primary-color) !important;
+    color: var(--white) !important;
+    padding: 10px 20px;
+    border-radius: var(--border-radius-pill);
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(255, 107, 53, 0.4);
+}
+
+/* --- 活潑主視覺 (Hero-Fun) --- */
+.hero-fun {
+    background: linear-gradient(135deg, #fff3e6 0%, #e6f8f6 100%);
+    padding: 100px 0 140px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.badge {
+    background-color: var(--white);
+    color: var(--primary-color);
+    padding: 6px 18px;
+    border-radius: var(--border-radius-pill);
+    font-size: 0.9rem;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.hero-content h1 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.highlight {
+    color: var(--primary-color);
+    background: linear-gradient(180deg, transparent 60%, #ffe3d1 60%);
+}
+
+.hero-content p {
+    font-size: 1.15rem;
+    color: #555;
+    margin-bottom: 35px;
+}
+
+.hero-btns {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.btn-pop {
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 14px 32px;
+    border-radius: var(--border-radius-pill);
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(255, 107, 53, 0.35);
+    transition: all 0.3s ease;
+}
+
+.btn-secondary-pop {
+    background-color: var(--secondary-color);
+    color: var(--white);
+    padding: 14px 32px;
+    border-radius: var(--border-radius-pill);
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(46, 196, 182, 0.35);
+    transition: all 0.3s ease;
+}
+
+.btn-pop:hover, .btn-secondary-pop:hover {
+    transform: translateY(-4px) scale(1.02);
+}
+
+/* 波浪圖案裝飾 (SVG Shape Divider) */
+.custom-shape-divider-bottom {
+    position: absolute;
+    bottom: -1px; /* 設為 -1px 避免有些瀏覽器底邊出現微小白縫 */
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+    z-index: 1;
+}
+
+.custom-shape-divider-bottom svg {
+    position: relative;
+    display: block;
+    width: 100%;     /* 滿版寬度 */
+    height: 70px;    /* 波浪高度 */
+}
+
+.custom-shape-divider-bottom .shape-fill {
+    fill: var(--bg-light-yellow);
+}
+
+/* --- 標題區塊 --- */
+.section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title {
+    font-size: 2.2rem;
+    font-weight: bold;
+    display: inline-block;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 50%;
+    height: 6px;
+    background-color: var(--accent-yellow);
+    border-radius: 10px;
+    margin: 8px auto 0;
+}
+
+.section-subtitle {
+    color: #666;
+    margin-top: 10px;
+}
+
+/* --- 活潑卡片設計 (Pop Cards) --- */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+}
+
+.card-pop {
+    background: var(--white);
+    border-radius: var(--border-radius-lg);
+    border: none;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* 彈跳縮放質感 */
+}
+
+/* 懸停效果：向上懸浮與微旋轉 */
+.card-pop:hover {
+    transform: translateY(-12px) rotate(1deg);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+.card-tag {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 10;
+    padding: 6px 14px;
+    border-radius: var(--border-radius-pill);
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: var(--white);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.tag-orange { background-color: var(--primary-color); }
+.tag-green { background-color: var(--secondary-color); }
+
+.card-img-wrapper {
+    overflow: hidden;
+    height: 230px;
+}
+
+.card-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.card-pop:hover .card-img-wrapper img {
+    transform: scale(1.08); /* 圖片微放大 */
+}
+
+.card-body {
+    padding: 28px;
+}
+
+.card-body h3 {
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+}
+
+.card-body p {
+    color: #666;
+    font-size: 0.98rem;
+    margin-bottom: 20px;
+}
+
+.card-link-btn {
+    display: inline-block;
+    color: var(--primary-color);
+    font-weight: bold;
+    text-decoration: none;
+    transition: gap 0.3s ease;
+}
+
+.card-link-btn:hover {
+    color: var(--secondary-color);
+}
+
+/* --- 頁尾 (Footer) --- */
+.footer {
+    background-color: #1e2029;
+    color: #fff;
+    padding: 60px 0 20px;
+    border-top-left-radius: 40px;  /* 頁尾頂部大圓角 */
+    border-top-right-radius: 40px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 40px;
+}
+
+.footer-info h3 {
+    color: var(--accent-yellow);
+    margin-bottom: 15px;
+}
+
+.footer-links h4 {
+    margin-bottom: 15px;
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links a {
+    color: #ccc;
+    text-decoration: none;
+    line-height: 2;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--secondary-color);
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid #333;
+    padding-top: 20px;
+    font-size: 0.85em;
+    color: #888;
+}
